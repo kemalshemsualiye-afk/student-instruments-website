@@ -1,0 +1,324 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f5f1">
+  <meta name="description" content="Find your first instrument and fall in love with music. Thoughtfully chosen instruments for every student and every new beginning.">
+  <title>Sonora — Find your sound</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #18211f;
+      --muted: #6b7470;
+      --paper: #f6f5f1;
+      --white: #fff;
+      --green: #214f43;
+      --lime: #d7ed9b;
+      --line: #e7e5df;
+      --serif: Georgia, 'Times New Roman', serif;
+      font-family: 'DM Sans', sans-serif;
+      font-synthesis: none;
+      text-rendering: optimizeLegibility;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; color: var(--ink); background: var(--paper); }
+    a { color: inherit; text-decoration: none; }
+    button, input { font: inherit; }
+    button { color: inherit; }
+    .announcement { display: flex; justify-content: center; gap: 8px; padding: 10px 18px; background: var(--green); color: white; font-size: 12px; letter-spacing: .02em; text-align: center; }
+    .announcement a { color: var(--lime); font-weight: 700; }
+    .header { position: sticky; z-index: 20; top: 0; background: rgba(246,245,241,.94); backdrop-filter: blur(14px); border-bottom: 1px solid rgba(24,33,31,.08); }
+    .nav { width: min(1240px, calc(100% - 56px)); height: 72px; margin: auto; display: flex; align-items: center; justify-content: space-between; gap: 28px; }
+    .brand { display: flex; align-items: center; gap: 9px; font-family: Manrope, sans-serif; font-size: 20px; font-weight: 800; letter-spacing: -.07em; }
+    .brand-mark { width: 25px; height: 25px; display: grid; place-items: center; border-radius: 50%; background: var(--green); color: var(--lime); font-size: 14px; letter-spacing: 0; }
+    .nav-links { display: flex; align-items: center; gap: 34px; margin-left: auto; font-size: 13px; font-weight: 500; }
+    .nav-links a, .footer a { transition: opacity .2s ease; }
+    .nav-links a:hover, .footer a:hover { opacity: .62; }
+    .nav-actions { display: flex; align-items: center; gap: 18px; }
+    .icon-button, .menu-toggle { width: 36px; height: 36px; display: grid; place-items: center; padding: 0; border: 0; background: transparent; cursor: pointer; }
+    .icon-button svg, .menu-toggle svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+    .cart-button { position: relative; }
+    .cart-count { position: absolute; top: 1px; right: -2px; min-width: 16px; height: 16px; display: grid; place-items: center; padding: 0 4px; border-radius: 20px; background: var(--lime); font-size: 10px; font-weight: 700; }
+    .menu-toggle { display: none; }
+    .hero { width: min(1240px, calc(100% - 56px)); min-height: 570px; margin: 26px auto 0; overflow: hidden; position: relative; display: grid; grid-template-columns: 1fr 1.03fr; align-items: center; border-radius: 20px; background: #e9e9df; }
+    .hero-copy { z-index: 1; padding: 68px 0 68px 8.3%; }
+    .eyebrow { display: inline-flex; align-items: center; gap: 8px; color: var(--green); font-size: 11px; font-weight: 700; letter-spacing: .13em; text-transform: uppercase; }
+    .eyebrow:before { width: 7px; height: 7px; border-radius: 50%; background: #85a758; content: ''; }
+    h1, h2, h3, p { margin-top: 0; }
+    .hero h1 { max-width: 540px; margin: 22px 0 18px; font-family: Manrope, sans-serif; font-size: clamp(48px, 6vw, 78px); font-weight: 600; line-height: .99; letter-spacing: -.075em; }
+    .hero h1 em { font-family: var(--serif); font-weight: 400; letter-spacing: -.07em; }
+    .hero-copy > p { max-width: 400px; margin-bottom: 28px; color: #5e6862; font-size: 15px; line-height: 1.7; }
+    .button { display: inline-flex; min-height: 48px; align-items: center; justify-content: center; gap: 12px; padding: 0 21px; border: 1px solid var(--green); border-radius: 5px; background: var(--green); color: white; font-size: 13px; font-weight: 600; transition: background .2s, color .2s, transform .2s; cursor: pointer; }
+    .button:hover { transform: translateY(-2px); background: #173a31; }
+    .button svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.8; }
+    .button-quiet { border-color: transparent; background: transparent; color: var(--green); }
+    .button-quiet:hover { background: rgba(33,79,67,.08); color: var(--green); }
+    .hero-art { position: absolute; top: 0; right: 0; bottom: 0; width: 53%; background: linear-gradient(90deg, #e9e9df 0%, transparent 25%), url('https://images.unsplash.com/photo-1510915361894-db8b60106cb1?auto=format&fit=crop&w=1400&q=85') center 53% / cover; }
+    .hero-note { position: absolute; right: 30px; bottom: 25px; padding: 11px 15px; border: 1px solid rgba(255,255,255,.55); border-radius: 7px; background: rgba(255,255,255,.76); backdrop-filter: blur(10px); color: #414844; font-size: 11px; }
+    .hero-note strong { color: var(--green); }
+    .trust-row { width: min(1240px, calc(100% - 56px)); margin: 0 auto; display: flex; justify-content: space-between; gap: 18px; padding: 22px 4px 0; color: var(--muted); font-size: 11px; }
+    .trust-item { display: flex; align-items: center; gap: 8px; }
+    .trust-item svg { width: 15px; height: 15px; flex: 0 0 auto; fill: none; stroke: var(--green); stroke-width: 1.7; }
+    .section { width: min(1240px, calc(100% - 56px)); margin: auto; padding: 105px 0 0; }
+    .section-heading { display: flex; align-items: end; justify-content: space-between; gap: 24px; margin-bottom: 30px; }
+    .section-heading .eyebrow { margin-bottom: 12px; }
+    .section-heading h2 { margin: 0; font-family: Manrope, sans-serif; font-size: clamp(30px, 4vw, 46px); font-weight: 600; letter-spacing: -.065em; line-height: 1.08; }
+    .section-heading p { max-width: 370px; margin: 0 0 3px; color: var(--muted); font-size: 13px; line-height: 1.7; }
+    .category-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+    .category-card { min-height: 255px; position: relative; overflow: hidden; display: flex; align-items: end; padding: 20px; border-radius: 10px; background: #ddd; color: #fff; isolation: isolate; }
+    .category-card:before { position: absolute; z-index: -2; inset: 0; background: var(--image) center / cover; content: ''; transition: transform .5s ease; }
+    .category-card:after { position: absolute; z-index: -1; inset: 0; background: linear-gradient(0deg, rgba(14,22,19,.78), rgba(14,22,19,0) 70%); content: ''; }
+    .category-card:hover:before { transform: scale(1.05); }
+    .category-card span { font-size: 16px; font-weight: 600; }
+    .category-card small { display: block; margin-top: 5px; color: rgba(255,255,255,.76); font-size: 11px; }
+    .category-arrow { position: absolute; right: 18px; bottom: 22px; width: 30px; height: 30px; display: grid; place-items: center; border: 1px solid rgba(255,255,255,.5); border-radius: 50%; }
+    .category-arrow svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 1.8; }
+    .products-section { padding-top: 110px; }
+    .product-tools { display: flex; align-items: center; justify-content: space-between; gap: 18px; margin: -4px 0 22px; }
+    .filters { display: flex; flex-wrap: wrap; gap: 7px; }
+    .filter-chip { padding: 9px 14px; border: 1px solid var(--line); border-radius: 30px; background: transparent; color: #68716c; font-size: 11px; cursor: pointer; transition: all .2s; }
+    .filter-chip:hover, .filter-chip.active { border-color: var(--green); background: var(--green); color: white; }
+    .search-box { width: 190px; display: flex; align-items: center; gap: 8px; padding: 9px 11px; border-bottom: 1px solid #c9cac4; }
+    .search-box svg { width: 15px; height: 15px; flex: 0 0 auto; fill: none; stroke: #758079; stroke-width: 1.8; }
+    .search-box input { width: 100%; border: 0; outline: 0; background: transparent; color: var(--ink); font-size: 12px; }
+    .product-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+    .product-card { min-width: 0; }
+    .product-image { aspect-ratio: 1 / 1.07; position: relative; overflow: hidden; display: grid; place-items: center; border-radius: 8px; background: var(--wash, #ebe9e2); }
+    .product-image img { width: 100%; height: 100%; object-fit: cover; mix-blend-mode: multiply; transition: transform .45s ease; }
+    .product-card:hover .product-image img { transform: scale(1.045); }
+    .product-badge { position: absolute; top: 12px; left: 12px; padding: 6px 9px; border-radius: 3px; background: rgba(255,255,255,.83); font-size: 9px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; }
+    .quick-add { position: absolute; right: 12px; bottom: 12px; width: 37px; height: 37px; display: grid; place-items: center; border: 0; border-radius: 50%; background: white; box-shadow: 0 3px 14px rgba(0,0,0,.1); font-size: 22px; line-height: 1; cursor: pointer; transition: background .2s, color .2s, transform .2s; }
+    .quick-add:hover { transform: rotate(90deg); background: var(--green); color: white; }
+    .product-info { padding: 13px 1px 5px; }
+    .product-category { margin-bottom: 6px; color: #818a84; font-size: 9px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; }
+    .product-title-line { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+    .product-title-line h3 { margin: 0; font-size: 13px; font-weight: 600; }
+    .product-price { flex: 0 0 auto; font-size: 12px; font-weight: 600; }
+    .rating { margin-top: 6px; color: #828b85; font-size: 10px; }
+    .rating span { margin-right: 4px; color: #a47d38; letter-spacing: .05em; }
+    .no-results { grid-column: 1 / -1; padding: 45px; color: var(--muted); text-align: center; }
+    .feature { min-height: 440px; display: grid; grid-template-columns: 1fr 1fr; overflow: hidden; border-radius: 12px; background: #e8ebe3; }
+    .feature-copy { display: flex; flex-direction: column; align-items: flex-start; justify-content: center; padding: 60px 12%; }
+    .feature-copy .eyebrow { margin-bottom: 16px; }
+    .feature-copy h2 { margin: 0 0 16px; font-family: Manrope, sans-serif; font-size: clamp(34px, 4vw, 50px); font-weight: 600; line-height: 1.04; letter-spacing: -.07em; }
+    .feature-copy p { max-width: 380px; margin-bottom: 24px; color: #68716b; font-size: 13px; line-height: 1.8; }
+    .feature-image { min-height: 390px; background: url('https://images.unsplash.com/photo-1516280440614-37939bbacd81?auto=format&fit=crop&w=1100&q=85') center 46% / cover; }
+    .benefits { display: grid; grid-template-columns: repeat(3,1fr); gap: 35px; padding: 0 4px; }
+    .benefit { border-top: 1px solid var(--line); padding-top: 20px; }
+    .benefit-icon { width: 38px; height: 38px; display: grid; place-items: center; margin-bottom: 18px; border-radius: 50%; background: #e6ebdd; color: var(--green); }
+    .benefit-icon svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+    .benefit h3 { margin: 0 0 7px; font-size: 14px; }
+    .benefit p { max-width: 290px; margin: 0; color: var(--muted); font-size: 12px; line-height: 1.7; }
+    .quote { padding: 94px 15px; text-align: center; }
+    .quote-mark { color: #a3bc78; font-family: var(--serif); font-size: 55px; line-height: .6; }
+    .quote blockquote { max-width: 760px; margin: 20px auto 19px; font-family: var(--serif); font-size: clamp(25px, 4vw, 38px); line-height: 1.3; letter-spacing: -.035em; }
+    .quote cite { color: var(--muted); font-size: 11px; font-style: normal; }
+    .newsletter { display: flex; align-items: center; justify-content: space-between; gap: 30px; padding: 38px 42px; border-radius: 10px; background: #e8ebe3; }
+    .newsletter h2 { margin: 0 0 8px; font-family: Manrope, sans-serif; font-size: 25px; letter-spacing: -.05em; }
+    .newsletter p { margin: 0; color: var(--muted); font-size: 12px; }
+    .signup { display: flex; width: min(380px, 100%); gap: 8px; }
+    .signup input { min-width: 0; flex: 1; padding: 0 12px; border: 1px solid #d5d9d0; border-radius: 4px; outline: 0; background: rgba(255,255,255,.7); font-size: 12px; }
+    .signup input:focus { border-color: var(--green); }
+    .signup .button { min-height: 42px; padding: 0 14px; font-size: 11px; }
+    .footer { margin-top: 105px; padding: 55px 0 25px; background: #1d2925; color: white; }
+    .footer-inner { width: min(1240px, calc(100% - 56px)); margin: auto; }
+    .footer-top { display: grid; grid-template-columns: 1.7fr repeat(3, 1fr); gap: 45px; padding-bottom: 48px; }
+    .footer-brand p { max-width: 250px; margin: 16px 0 0; color: #aab4ae; font-size: 12px; line-height: 1.7; }
+    .footer .brand-mark { background: var(--lime); color: var(--green); }
+    .footer-column h3 { margin: 3px 0 15px; color: #cbd4ce; font-size: 10px; letter-spacing: .09em; text-transform: uppercase; }
+    .footer-column a { display: block; margin: 11px 0; color: #aab4ae; font-size: 11px; }
+    .footer-bottom { display: flex; justify-content: space-between; gap: 16px; padding-top: 20px; border-top: 1px solid rgba(255,255,255,.13); color: #aab4ae; font-size: 10px; }
+    .toast { position: fixed; z-index: 50; right: 24px; bottom: 24px; max-width: calc(100vw - 48px); padding: 14px 18px; transform: translateY(20px); border-radius: 5px; background: #1d2925; box-shadow: 0 8px 30px rgba(0,0,0,.2); color: white; font-size: 12px; opacity: 0; pointer-events: none; transition: opacity .25s, transform .25s; }
+    .toast.show { transform: translateY(0); opacity: 1; }
+    .mobile-panel { display: none; }
+    @media (max-width: 900px) {
+      .nav-links { gap: 18px; }
+      .hero { min-height: 515px; }
+      .hero-copy { padding-left: 6%; }
+      .hero-art { width: 55%; }
+      .category-grid { grid-template-columns: repeat(2, 1fr); }
+      .category-card { min-height: 230px; }
+      .product-grid { grid-template-columns: repeat(2, 1fr); row-gap: 26px; }
+      .footer-top { grid-template-columns: 1.5fr 1fr 1fr; }
+      .footer-column:last-child { display: none; }
+    }
+    @media (max-width: 640px) {
+      .announcement { font-size: 10px; }
+      .nav { width: calc(100% - 36px); height: 62px; gap: 12px; }
+      .nav-links { display: none; }
+      .menu-toggle { display: grid; }
+      .nav-actions { gap: 6px; }
+      .mobile-panel { position: absolute; top: 62px; right: 0; left: 0; padding: 6px 22px 18px; border-bottom: 1px solid var(--line); background: var(--paper); }
+      .mobile-panel.open { display: grid; }
+      .mobile-panel a { padding: 13px 0; border-bottom: 1px solid var(--line); font-size: 14px; }
+      .hero { width: calc(100% - 28px); min-height: 670px; margin-top: 14px; grid-template-columns: 1fr; align-items: start; }
+      .hero-copy { padding: 42px 25px 0; }
+      .hero h1 { max-width: 400px; font-size: clamp(48px, 14vw, 68px); }
+      .hero-copy > p { max-width: 335px; font-size: 13px; }
+      .hero-art { top: auto; left: 0; width: 100%; height: 47%; background: linear-gradient(180deg, #e9e9df 0%, transparent 30%), url('https://images.unsplash.com/photo-1510915361894-db8b60106cb1?auto=format&fit=crop&w=1100&q=85') center 55% / cover; }
+      .hero-note { right: 14px; bottom: 14px; font-size: 10px; }
+      .trust-row { width: calc(100% - 36px); justify-content: flex-start; overflow-x: auto; padding-top: 17px; }
+      .trust-item { flex: 0 0 auto; font-size: 10px; }
+      .section { width: calc(100% - 36px); padding-top: 75px; }
+      .section-heading { align-items: flex-start; flex-direction: column; gap: 12px; margin-bottom: 22px; }
+      .section-heading p { font-size: 12px; }
+      .category-grid { gap: 10px; }
+      .category-card { min-height: 185px; padding: 13px; }
+      .category-card span { font-size: 14px; }
+      .category-card small { font-size: 10px; }
+      .category-arrow { right: 11px; bottom: 15px; width: 26px; height: 26px; }
+      .product-tools { align-items: flex-start; flex-direction: column; }
+      .filters { gap: 6px; }
+      .filter-chip { padding: 8px 11px; font-size: 10px; }
+      .search-box { width: 100%; }
+      .product-grid { gap: 24px 11px; }
+      .product-title-line h3 { font-size: 11px; }
+      .product-price { font-size: 11px; }
+      .product-category { font-size: 8px; }
+      .rating { font-size: 9px; }
+      .quick-add { right: 8px; bottom: 8px; width: 32px; height: 32px; }
+      .feature { grid-template-columns: 1fr; }
+      .feature-copy { padding: 42px 25px; }
+      .feature-image { min-height: 285px; }
+      .benefits { grid-template-columns: 1fr; gap: 25px; }
+      .benefit { display: grid; grid-template-columns: 42px 1fr; column-gap: 13px; padding-top: 16px; }
+      .benefit-icon { grid-row: span 2; margin-bottom: 0; }
+      .benefit h3 { align-self: end; }
+      .quote { padding: 72px 8px; }
+      .newsletter { align-items: flex-start; flex-direction: column; padding: 28px 22px; }
+      .signup { width: 100%; }
+      .footer { margin-top: 75px; padding-top: 43px; }
+      .footer-inner { width: calc(100% - 36px); }
+      .footer-top { grid-template-columns: repeat(2,1fr); gap: 30px 18px; }
+      .footer-brand { grid-column: 1 / -1; }
+      .footer-column:last-child { display: block; }
+      .footer-bottom { flex-direction: column; gap: 8px; }
+    }
+    @media (prefers-reduced-motion: reduce) { *, *:before, *:after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; } }
+  </style>
+</head>
+<body>
+  <div class="announcement">A little help for your first big sound. <a href="#featured">Explore student favorites <span aria-hidden="true">&rarr;</span></a></div>
+  <header class="header">
+    <nav class="nav" aria-label="Main navigation">
+      <a class="brand" href="#top" aria-label="Sonora home"><span class="brand-mark" aria-hidden="true">s</span>sonora</a>
+      <div class="nav-links"><a href="#instruments">Instruments</a><a href="#featured">Best sellers</a><a href="#why-sonora">Our promise</a><a href="#stories">Stories</a></div>
+      <div class="nav-actions">
+        <button class="icon-button" id="search-focus" aria-label="Search instruments"><svg viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.8"></circle><path d="m16 16 4.5 4.5"></path></svg></button>
+        <button class="icon-button cart-button" id="cart-button" aria-label="Shopping bag, 0 items"><svg viewBox="0 0 24 24"><path d="M5 8h14l1 12H4L5 8Z"></path><path d="M9 9V6a3 3 0 0 1 6 0v3"></path></svg><span class="cart-count" id="cart-count">0</span></button>
+        <button class="menu-toggle" id="menu-toggle" aria-label="Open menu" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"></path></svg></button>
+      </div>
+    </nav>
+    <div class="mobile-panel" id="mobile-panel"><a href="#instruments">Shop instruments</a><a href="#featured">Best sellers</a><a href="#why-sonora">Our promise</a><a href="#stories">Stories</a></div>
+  </header>
+  <main id="top">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-copy"><span class="eyebrow">A great place to begin</span><h1 id="hero-title">Find your first instrument. <em>Find your sound.</em></h1><p>Big dreams deserve a beautiful beginning. Meet thoughtfully chosen instruments made for first lessons, living rooms, and everything that comes next.</p><a class="button" href="#instruments">Find your instrument <svg viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"></path></svg></a></div>
+      <div class="hero-art" role="img" aria-label="A warm, sunlit guitar ready to be played"></div>
+      <div class="hero-note"><strong>Made for the beginning.</strong> Ready for wherever you go.</div>
+    </section>
+    <div class="trust-row" aria-label="Shopping benefits"><div class="trust-item"><svg viewBox="0 0 24 24"><path d="M3 7h11v10H3zM14 10h4l3 3v4h-7z"></path><circle cx="7.5" cy="18" r="1.5"></circle><circle cx="17.5" cy="18" r="1.5"></circle></svg>Free shipping over $75</div><div class="trust-item"><svg viewBox="0 0 24 24"><path d="M12 3 5 6v5c0 4.5 3 7.8 7 10 4-2.2 7-5.5 7-10V6l-7-3Z"></path><path d="m9 12 2 2 4-4"></path></svg>Easy 30-day returns</div><div class="trust-item"><svg viewBox="0 0 24 24"><path d="M4 14v-3a8 8 0 0 1 16 0v3"></path><path d="M4 13h3v6H5a2 2 0 0 1-2-2v-2a2 2 0 0 1 1-2Zm16 0h-3v6h2a2 2 0 0 0 2-2v-2a2 2 0 0 0-1-2Z"></path></svg>Real musicians, here to help</div><div class="trust-item"><svg viewBox="0 0 24 24"><path d="M12 20s-8-4.5-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 9c0 6.5-8 11-8 11Z"></path></svg>Chosen with care</div></div>
+    <section class="section" id="instruments" aria-labelledby="category-title">
+      <div class="section-heading"><div><span class="eyebrow">Pick a starting note</span><h2 id="category-title">A sound for every kind<br>of curious.</h2></div><p>Whether you dream in melodies, rhythms, or a little bit of both, your first instrument is waiting.</p></div>
+      <div class="category-grid">
+        <a class="category-card" href="#featured" data-category-link="strings" style="--image:url('https://images.unsplash.com/photo-1510915361894-db8b60106cb1?auto=format&fit=crop&w=700&q=80')"><span>Strings<small>Guitars, violins & more</small></span><i class="category-arrow"><svg viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"></path></svg></i></a>
+        <a class="category-card" href="#featured" data-category-link="keys" style="--image:url('https://images.unsplash.com/photo-1520523839897-bd0b52f945a0?auto=format&fit=crop&w=700&q=80')"><span>Keys<small>Pianos & keyboards</small></span><i class="category-arrow"><svg viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"></path></svg></i></a>
+        <a class="category-card" href="#featured" data-category-link="brass" style="--image:url('https://images.unsplash.com/photo-1511192336575-5a79af67a629?auto=format&fit=crop&w=700&q=80')"><span>Brass & woodwind<small>Horns, flutes & reeds</small></span><i class="category-arrow"><svg viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"></path></svg></i></a>
+        <a class="category-card" href="#featured" data-category-link="percussion"><span>Percussion<small>Drums & rhythm makers</small></span><i class="category-arrow"><svg viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"></path></svg></i></a>
+      </div>
+    </section>
+    <section class="section products-section" id="featured" aria-labelledby="products-title">
+      <div class="section-heading"><div><span class="eyebrow">The ones students love</span><h2 id="products-title">A very good first pick.</h2></div><p>Friendly to learn, a joy to play, and ready to make some noise—in the best way.</p></div>
+      <div class="product-tools"><div class="filters" role="group" aria-label="Filter instruments"><button class="filter-chip active" data-filter="all">All instruments</button><button class="filter-chip" data-filter="strings">Strings</button><button class="filter-chip" data-filter="keys">Keys</button><button class="filter-chip" data-filter="brass">Brass & woodwind</button><button class="filter-chip" data-filter="percussion">Percussion</button></div><label class="search-box"><svg viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.8"></circle><path d="m16 16 4.5 4.5"></path></svg><input id="product-search" type="search" placeholder="Find your instrument" aria-label="Search instruments"></label></div>
+      <div class="product-grid" id="product-grid" aria-live="polite"></div>
+    </section>
+    <section class="section" id="why-sonora" aria-label="The Sonora difference">
+      <div class="feature"><div class="feature-copy"><span class="eyebrow">A little more than a box</span><h2>Your first instrument should feel like yours.</h2><p>Starting something new can be a little daunting. We make the first step easy with honest advice, friendly support, and instruments that are chosen for the way real students learn.</p><a class="button button-quiet" href="#stories">Get to know Sonora <svg viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"></path></svg></a></div><div class="feature-image" role="img" aria-label="A young musician enjoying a practice session"></div></div>
+    </section>
+    <section class="section" aria-label="Shopping with Sonora">
+      <div class="benefits"><article class="benefit"><span class="benefit-icon"><svg viewBox="0 0 24 24"><path d="M12 3 5 6v5c0 4.5 3 7.8 7 10 4-2.2 7-5.5 7-10V6l-7-3Z"></path><path d="m9 12 2 2 4-4"></path></svg></span><h3>Good instruments. Fair prices.</h3><p>We look for dependable quality that makes learning a pleasure, without making the first step feel like a big leap.</p></article><article class="benefit"><span class="benefit-icon"><svg viewBox="0 0 24 24"><path d="M4 14v-3a8 8 0 0 1 16 0v3"></path><path d="M4 13h3v6H5a2 2 0 0 1-2-2v-2a2 2 0 0 1 1-2Zm16 0h-3v6h2a2 2 0 0 0 2-2v-2a2 2 0 0 0-1-2Z"></path></svg></span><h3>Help from actual musicians.</h3><p>Not sure where to start? Our friendly team can help you find the right size, sound, and setup.</p></article><article class="benefit"><span class="benefit-icon"><svg viewBox="0 0 24 24"><path d="M3 7h11v10H3zM14 10h4l3 3v4h-7z"></path><circle cx="7.5" cy="18" r="1.5"></circle><circle cx="17.5" cy="18" r="1.5"></circle></svg></span><h3>Ready when you are.</h3><p>Carefully packed and sent straight to your door, so your next favorite thing arrives in tune.</p></article></div>
+    </section>
+    <section class="section quote" id="stories"><div class="quote-mark" aria-hidden="true">“</div><blockquote>Music starts with a first note. The best thing you can do is make room for it.</blockquote><cite>A little reminder from the Sonora team</cite></section>
+    <section class="section" aria-label="Newsletter signup"><div class="newsletter"><div><h2>A little music in your inbox.</h2><p>New sounds, simple tips, and good things for your musical beginning.</p></div><form class="signup" id="signup-form"><input type="email" name="email" placeholder="Your email address" aria-label="Email address" required><button class="button" type="submit">Count me in</button></form></div></section>
+  </main>
+  <footer class="footer"><div class="footer-inner"><div class="footer-top"><div class="footer-brand"><a class="brand" href="#top"><span class="brand-mark" aria-hidden="true">s</span>sonora</a><p>A good sound, a good start. Here for every first note and all the music after it.</p></div><div class="footer-column"><h3>Explore</h3><a href="#instruments">Shop instruments</a><a href="#featured">Student favorites</a><a href="#why-sonora">Our promise</a></div><div class="footer-column"><h3>Here to help</h3><a href="#why-sonora">Buying your first instrument</a><a href="mailto:hello@sonora.example">Contact us</a><a href="#why-sonora">Shipping & returns</a></div><div class="footer-column"><h3>Say hello</h3><a href="#stories">Our story</a><a href="mailto:hello@sonora.example">hello@sonora.example</a><a href="#top">Instagram</a></div></div><div class="footer-bottom"><span>&copy; <span id="year"></span> Sonora. Here's to your next note.</span><span>Made for the love of making music.</span></div></div></footer>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script>
+    const products = [
+      { name: 'The Sunday Acoustic', category: 'strings', label: 'Guitar', price: 189, rating: '4.9', reviews: 124, badge: 'Student favorite', image: 'photo-1510915361894-db8b60106cb1', wash: '#e8e4dc' },
+      { name: 'The First Keys 61', category: 'keys', label: 'Keyboard', price: 149, rating: '4.8', reviews: 86, badge: 'Easy to learn', image: 'photo-1520523839897-bd0b52f945a0', wash: '#e7e7e3' },
+      { name: 'The Little Practice Kit', category: 'percussion', label: 'Percussion', price: 79, rating: '4.9', reviews: 52, badge: 'Ready to play', image: 'photo-1519892300165-cb5542fb47c7', wash: '#e8e0d6' },
+      { name: 'The Brightside Flute', category: 'brass', label: 'Woodwind', price: 229, rating: '4.7', reviews: 41, badge: 'Great first flute', image: 'photo-1511192336575-5a79af67a629', wash: '#e8e9e3' },
+      { name: 'The First String Violin', category: 'strings', label: 'Violin', price: 169, rating: '4.8', reviews: 67, badge: 'Complete starter set', image: 'photo-1461360228754-6e81c478b882', wash: '#ebe4da' },
+      { name: 'The Pocket Piano', category: 'keys', label: 'Keyboard', price: 99, rating: '4.7', reviews: 38, badge: 'Small space, big sound', image: 'photo-1520523839897-bd0b52f945a0', wash: '#e4e6e3' },
+      { name: 'The Brass Beginning', category: 'brass', label: 'Brass', price: 249, rating: '4.8', reviews: 29, badge: 'Band-ready', image: 'photo-1511379938547-c1f69419868d', wash: '#e7e4dc' },
+      { name: 'The Rhythm Starter', category: 'percussion', label: 'Percussion', price: 59, rating: '4.9', reviews: 73, badge: 'A little beat goes far', image: 'photo-1519892300165-cb5542fb47c7', wash: '#e7e0d5' }
+    ];
+    const grid = document.getElementById('product-grid');
+    const search = document.getElementById('product-search');
+    let activeFilter = 'all';
+    let cartItems = 0;
+    let toastTimer;
+    function renderProducts() {
+      const query = search.value.trim().toLowerCase();
+      const shown = products.filter(product => (activeFilter === 'all' || product.category === activeFilter) && `${product.name} ${product.label} ${product.category}`.toLowerCase().includes(query));
+      grid.innerHTML = shown.length ? shown.map(product => `<article class="product-card"><div class="product-image" style="--wash:${product.wash}"><img loading="lazy" src="https://images.unsplash.com/${product.image}?auto=format&fit=crop&w=700&q=80" alt="${product.label} selected for student musicians"><span class="product-badge">${product.badge}</span><button class="quick-add" data-add="${product.name}" aria-label="Add ${product.name} to bag">+</button></div><div class="product-info"><div class="product-category">${product.label}</div><div class="product-title-line"><h3>${product.name}</h3><span class="product-price">$${product.price}</span></div><div class="rating"><span aria-label="${product.rating} out of 5 stars">★★★★★</span>${product.rating} (${product.reviews})</div></div></article>`).join('') : '<p class="no-results">No instruments found. Try a different search or category.</p>';
+    }
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      toast.textContent = message;
+      toast.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.remove('show'), 2600);
+    }
+    document.querySelectorAll('.filter-chip').forEach(button => button.addEventListener('click', () => {
+      activeFilter = button.dataset.filter;
+      document.querySelectorAll('.filter-chip').forEach(chip => chip.classList.toggle('active', chip === button));
+      renderProducts();
+    }));
+    document.querySelectorAll('[data-category-link]').forEach(link => link.addEventListener('click', () => {
+      activeFilter = link.dataset.categoryLink;
+      document.querySelectorAll('.filter-chip').forEach(chip => chip.classList.toggle('active', chip.dataset.filter === activeFilter));
+      renderProducts();
+    }));
+    search.addEventListener('input', renderProducts);
+    grid.addEventListener('click', event => {
+      const button = event.target.closest('[data-add]');
+      if (!button) return;
+      cartItems += 1;
+      document.getElementById('cart-count').textContent = cartItems;
+      document.getElementById('cart-button').setAttribute('aria-label', `Shopping bag, ${cartItems} item${cartItems === 1 ? '' : 's'}`);
+      showToast(`${button.dataset.add} added to your bag`);
+    });
+    document.getElementById('search-focus').addEventListener('click', () => {
+      document.getElementById('featured').scrollIntoView({ behavior: 'smooth' });
+      setTimeout(() => search.focus(), 450);
+    });
+    document.getElementById('cart-button').addEventListener('click', () => showToast(cartItems ? `You have ${cartItems} item${cartItems === 1 ? '' : 's'} in your bag` : 'Your bag is ready for its first instrument'));
+    const menuToggle = document.getElementById('menu-toggle');
+    menuToggle.addEventListener('click', () => {
+      const open = menuToggle.getAttribute('aria-expanded') !== 'true';
+      menuToggle.setAttribute('aria-expanded', String(open));
+      menuToggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+      document.getElementById('mobile-panel').classList.toggle('open', open);
+    });
+    document.querySelectorAll('.mobile-panel a').forEach(link => link.addEventListener('click', () => {
+      menuToggle.setAttribute('aria-expanded', 'false');
+      menuToggle.setAttribute('aria-label', 'Open menu');
+      document.getElementById('mobile-panel').classList.remove('open');
+    }));
+    document.getElementById('signup-form').addEventListener('submit', event => {
+      event.preventDefault();
+      showToast('You’re on the list. Thanks for being here!');
+      event.currentTarget.reset();
+    });
+    document.getElementById('year').textContent = new Date().getFullYear();
+    renderProducts();
+  </script>
+</body>
+</html>
