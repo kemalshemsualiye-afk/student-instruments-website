@@ -9,9 +9,9 @@ Open `index.html` in a browser. This is a static site: no build step or package 
 ## What's included
 
 - Responsive landing page with instrument categories and student-friendly benefits
-- Search and category filters for guitars, keys, brass/woodwind, and percussion
-- Product cards with interactive add-to-bag feedback
-- Mobile navigation and newsletter signup interaction
+- Static product cards for guitars, keys, brass/woodwind, and percussion
+- Category links that jump to instruments in the catalog
+- Mobile navigation using native HTML disclosure controls
 - Accessible labels, reduced-motion support, and responsive layouts
 
-The products and prices are sample content. Cart and newsletter interactions are front-end demonstrations and do not process real orders or store email addresses.
+The site uses only HTML and CSS; there is no JavaScript or build step. Product prices and descriptions are sample content. Instrument inquiry links use a placeholder email address (`hello@sonora.example`) that should be replaced before launch.
